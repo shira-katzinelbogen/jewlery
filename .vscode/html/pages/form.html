@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרטים אישיים</title>
+    <link rel="stylesheet" href="../css/styl.css">
+    <link rel="icon" href="../לוגו/לוגו.jpg" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="icon" href="../לוגו/לוגו.jpg" type="image/x-icon">
+</head>
+
+<body>
+    <form class="form-container" action="תודה.html" method="get">
+    <div class="wrraper">
+        <div class="container">
+            <form action="#" method="post"></form>
+            <h3>פרטי משלוח</h3>
+            <div class="form-group">
+                <label for="name">שם פרטי</label>
+                <input type="text" id="name" name="name" pattern="^[a-zA-Zא-ת]+$" required><br>
+            </div>
+            <div class="form-group">
+                <label for="family">שם משפחה</label>
+                <input type="text" id="family" name="family" pattern="^[a-zA-Zא-ת]+$" required><br>
+            </div>
+            <div class="form-group">
+                <label for="email">דוא"ל</label>
+                <input type="email" id="email" name="email" 
+                    required /><br>
+            </div>
+            <div class="form-group">
+                <label for="phone">טלפון</label>
+                <div class="phone-group">
+                <input type="text" id="area-code" name="area-code" required pattern="\d{3}" maxlength="3" placeholder="קידומת" >
+                <input type="text" id="phone" name="phone"required pattern="\d{7}" maxlength="7" placeholder="מספר טלפון">
+            </div>
+            </div>
+            <div class="form-group">
+                <label for="city">עיר</label>
+                <input type="text" id="city" name="city" pattern="^[a-zA-Zא-ת]+$" required><br>
+            </div>
+            <div class="form-group">
+                <label for="street">רחוב</label>
+                <input type="text" id="street" name="street" pattern="^[a-zA-Zא-ת]+$" required><br>
+            </div>
+            <div class="form-group">
+                <label for="numberhome">מספר בית</label>
+                <input type="text" id="numberhome" name="numberhome" pattern="\d+" required><br>
+                <label for="number">מספר דירה</label>
+                <input type="text" id="number" name="number" pattern="\d+" required><br>
+            </div>
+        <div class="form-group">
+            <label for="notes" style="color:red;">הערות להזמנה</label><br>
+            <textarea id="notes" name="notes"cols="50" rows="4"  placeholder="משהו שתרצו לומר לשליח">
+      </textarea>
+        </div>
+        <div class="form-group">
+            <input type="submit" value="שלח">
+        </div>
+            </form>
+        </div>
+    </div>  
+</form>  
+<div>
+    <footer> 
+            <div id="shop">
+            <h4>קניה באתר</h4>
+            <a href="../pages/רשימת החנויות שלנו.html">רשימת סניפים</a>
+            <a href="../pages/מדריך מידות.html">מדריך מידות</a> 
+            <a href="../pages/שאלות נפוצות.html">שאלות נפוצות</a>
+            <a href="../pages/אודות.html">אודות</a>
+            </div>
+
+            <div id="sho">
+            <h4>ביטול עסקה</h4>
+            <p>טלפון:09-7931800 שלוחה 0 ו/או בחנויות הרשת</p>
+            <p>מייל:info@simplethingsjewelry.com</p>
+            <p>WhatsApp:0559457291</p>
+            <p>כתובת דואר רשום:</p>
+            <p>קבוצת simple-things בע"מ-החזרות</p>
+            <p>התע"ש 26, ת.ד 2364, כפר סבא 4442525</p>
+        </div>
+        <div id="sh">
+            <h4>שירות לקוחות</h4>
+            <p>טלפון רב קווי:0777549666</p>
+            <p>ימים א'-ה': 09:00-19:00</p>
+            <p>יום ו': 09:00-13:00</p>
+            <div id="icon">
+                <a href="https://www.instagram.com" alt="instagram" target="_blank">
+            <img src="../לוגו/icons8-instagram-logo-50.png">
+                </a>
+                <a href="https://www.facebook.com" alt="facebook" target="_blank">
+            <img src="../לוגו/icons8-facebook-logo-50.png">
+                </a>
+            <a href="https://www.twitter.com" alt="twitter" target="_blank">
+            <img src="../לוגו/icons8-twitter-logo-50.png">
+             </a>
+        </div>
+        </div>    
+            <div id="jew">
+            <p>כל הזכויות שמורות 2024  simple-things jewlery</p>
+            </div>   
+    </footer>      
+ </div>
+</body>
+
+</html>

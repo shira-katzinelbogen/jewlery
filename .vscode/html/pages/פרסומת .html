@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup Image Example</title>
+  <style>
+
+
+    /* התמונה מוסתרת בהתחלה */
+    #popup {
+      display: none; /* התמונה מוסתרת */
+      position: fixed; /* מיקום קבוע על הדף */
+      top: 50%; /* ממקם את התמונה במרכז הדף אנכית */
+      left: 50%; /* ממקם את התמונה במרכז הדף אופקית */
+      transform: translate(-50%, -50%); /* מתקן את המיקום כך שהתמונה תהיה בדיוק במרכז */
+    }
+
+    /* כפתור הסגירה */
+    #closeButton {
+      position: absolute; /* מיקום מוחלט בתוך התמונה */
+      top: 10px; /* 10px מהחלק העליון של התמונה */
+      left: 10px; /* 10px מהחלק השמאלי של התמונה */
+      cursor: pointer; /* סמן עכבר כשמניחים עליו */
+      border-radius: 50%; /* הופך את הכפתור לעגלגל */
+      width: 30px; /* רוחב הכפתור */
+      height: 30px; /* גובה הכפתור */
+      text-align: center; /* מיישר את ה-X במרכז הכפתור */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- רקע אפור שקוף שמכסה את כל הדף -->
+  <div id="overlay"></div>
+
+  <!-- תמונה שמייצגת את הפרסומת -->
+  <div id="popup">
+    <button id="closeButton" onclick="closePopup()">X</button> <!-- כפתור סגירה עם "X" -->
+    <img src="../לוגו/פירסומת.png" alt="Advertisement" />
+  </div>
+
+  <script>
+    // הצגת התמונה וה-overlay אחרי 3 שניות
+    setTimeout(() => {
+      document.getElementById('popup').style.display = 'block'; // מציג את התמונה לאחר 3 שניות
+      document.getElementById('overlay').style.display = 'block'; // מציג את הרקע השקוף
+    }, 3000); // 3000ms = 3 שניות לאחר טעינת הדף
+
+    // פונקציה לסגור את הפרסומת
+    function closePopup() {
+      document.getElementById('popup').style.display = 'none'; // מסתיר את התמונה
+      document.getElementById('overlay').style.display = 'none'; // מסתיר את הרקע
+    }
+  </script>
+
+</body>
+</html>

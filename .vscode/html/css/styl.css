@@ -1,0 +1,1144 @@
+h1, h2, h3, h4, h5, h6, p, a, li{
+  font-family:Noto Sans Hebrew;
+   /* 'Rubik','Heebo', 'Helvetica Neue', Helvetica, Arial, sans-serif; */
+  color: #333;  
+}
+/***********************************************************************/
+/*עיצוב דף הבית*/
+    /*עיצוב לheader*/   
+     .header{
+         height: 15vh;/* גובה הדיב הוא 15% מגובה החלון */
+          display: flex;             
+          justify-content: center;   /* מרכוז הלוגו  */
+          align-items: center;      
+          background-color: #F6F6F4;
+      }
+      /*עיצוב רקע כליי לheader*/
+      #main-header{
+        background-color:#F6F6F4;  /*רקע למילים בheader*/
+      }
+      #image {
+          width: auto;  /* שמירה על יחס הגובה-רוחב */
+          height: 45vh; /* 45% מגובה הheader */
+          margin-top: 5vh;   
+      }
+      
+      /* עיצוב הסרגל */
+      .ruler{
+         row-gap: 10px;
+          width: 50vw;     /*עושה שהמילים יתמרכזו באמצע*/
+          height: 7vh;     /*מרווח בין המילים ללוגו*/
+          display: flex;         
+          justify-content:space-between;   /*עשיתי בהתחלה לפני שמרכזתי את הכל לאמצע*//* לרווח את הדיבים עם רווחים שווים ביניהם */ 
+          align-items: center;       /*אמצע מלמעלה*/
+          overflow: auto;    /*הוספת גלילה במקרה הצורך*/
+          padding: 0%;
+          margin: auto;   /*גבול משתי הצדדים עוזר להתמרכזות המילים*/
+        }
+        .rol{
+          position: relative; /* מאפשר מיקום יחסי עבור הקו */
+          cursor: pointer;       /* משנה את סמן העכבר ליד */  
+          display: inline-block;  
+        }
+     
+              /*עיצוב כיתוב בסרגל*/
+      .ruler a{
+        text-decoration: none; 
+        padding: 5px 10px;           /* ריווח פנימי */
+        transition: color 0.3s ease; /* אפקט חלק לשינוי צבע */
+        color: #D4AF37;           /* זהב אמיתי */
+        display: flex;
+        justify-content: center;
+        background-color:#F6F6F4 ;  
+      
+            }
+        .ruler a:hover {
+         color:#B8860B;  /* צבע זהוב בהצבעה */
+         font: bold;
+         text-decoration: none;
+      }
+      
+      body{
+        background:#F8F8F7;  
+      }
+
+        /*קו תחתון*/
+        .rol:after {
+            content: "";                       /* יוצר אלמנט ריק עבור הקו */
+            position: absolute;                /* מיקום אבסולוטי יחסית להורה */
+            left: 0;                        /*שלא יווצר שיבוש בקו משמאל*/
+            bottom: 0;                         /* ממוקם בקצה התחתון של הטקסט */
+            height: 1px;                       /* עובי הקו */
+            width: 100%;                       /* רוחב מלא של הטקסט */
+            background-color: #D4AF37;       /* צבע הקו */
+            transform: scaleX(0);              /* מקטין את הקו לרוחב 0 */
+            transform-origin: left;              /*שלא יווצר שיבוש בקו משמאל*/
+            transition: transform 0.3s ease-out; /* אנימציה חלקה לשינוי הגודל */
+            display:inline-block   /*עוזר לשלוט בגודל הרוחב והגובה*/
+            
+        }
+
+        /* אפקט ריחוף */
+        .rol:hover::after {
+            transform: scaleX(1);     /* מרחיב את הקו לרוחב מלא */
+            transform-origin: right;  /* נקודת התחלה מצד ימין */
+        }
+ 
+        .rol{
+          flex: 1 1 150px; 
+          text-align: center;
+      }
+  
+/* עיצוב עבור מסכים בגודל בינוני (1024px ומטה) */
+@media screen and (max-width: 1024px) {
+  #image {
+      height: 30vh; /* התאמת גובה התמונה */
+  }
+
+  .ruler a {
+      font-size: 0.9rem; /* גודל פונט מותאם */
+      padding: 8px 12px; /* ריווח קטן יותר */
+      /* color:#B8860B;  צבע זהוב בהצבעה */
+      /* z-index: 9999; לוודא שללינקים יש שכבת z גבוהה יותר */
+      position: relative; /* לוודא שהקישור הוא על שכבת z פעילה */
+  }
+  .ruler {
+    flex-direction: column;
+    position: absolute;
+    top: 15vh;
+    left: 0;
+    background-color: #F6F6F4;
+    padding: 10px 0;           /*השמאלי-גובה-רוחב  המיני -ימינה שמאלה*/
+    width: 100%;
+    flex-wrap: wrap;       /* עטיפה בשורות נוספות */
+    
+}
+
+}
+
+/* עיצוב עבור מסכים קטנים */
+@media screen and (max-width: 768px) {
+  #image {
+      height: 30vh;       /* הפחתת גובה התמונה */
+  }
+
+  .ruler a {
+      font-size: 0.9rem; /* הפחתת גודל הפונט */
+      padding: 8px 12px; /* ריווח קטן יותר */
+      /* color:#B8860B;  צבע זהוב בהצבעה */
+      /* z-index: 9999; לוודא שללינקים יש שכבת z גבוהה יותר */
+      /* position: relative; לוודא שהקישור הוא על שכבת z פעילה */
+  }
+
+  .ruler {
+      justify-content: center; /* מיקום לינקים במרכז */
+      flex-wrap: wrap; /* עטיפה בשורות נוספות */
+  }
+}
+
+/* עיצוב עבור מסכים מאוד קטנים */
+@media screen and (max-width: 480px) {
+  #image {
+      height: 25vh; /* התאמה למסכים קטנים במיוחד */
+  }
+
+  .ruler a {
+      font-size: 0.8rem; /* הקטנת הפונט עוד יותר */
+      padding: 6px 10px; /* ריווח פנימי קטן יותר */
+      /* color:#B8860B; */ 
+      /* z-index: 9999;*/
+      /* position: relative;*/
+  }
+
+  .ruler {
+      flex-direction: column; /* הצגת לינקים בשורה אחת */
+  }
+}
+
+      
+    
+
+    /************************************************************************/
+    /*עיצוב דף שרשראות*/
+      
+ 
+
+     /*עיצוב הכל ביחד*/
+      .neck{     
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;     /* מאפשר לשבור שורה במקרה של מסכים קטנים */
+        gap: 20px;        /* רווח בין האלמנטים */
+        padding: 20px;
+        background-color: #F8F8F7;     /* רקע לבן */
+        box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /*צל עדין*/
+      }
+
+/*עיצוב כרטיס התכשיט */
+#shar {
+    text-align: center;      /* ממרכז את התוכן */
+    background-color: #f6f6f4; /* רקע אפור עדין */
+    padding: 15px;
+    border-radius: 10px;       /* פינות מעוגלות */
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);/* צל קל*/
+    transition: transform 0.3s,box-shadow 0.3s; /* אנימציה חלקה */
+    flex: 0 0 calc(25% - 20px);   /* גודל כרטיס: 25% מרוחב השורה פחות רווח */
+    max-width: calc(25% - 20px); 
+    max-height: calc(25% - 20px);
+    flex: 0 0 25%; /*4 אלמנטים בכל שורה*/
+    max-width: 25%;  /* מגביל לגודל מקסימלי */
+    box-sizing: border-box; /* כולל ריווחים וחישובים */
+    grid-template-columns: repeat(4, 1fr); /* 4 עמודות בכל שורה */
+}
+
+/* אפקט ריחוף */
+#shar:hover {
+    transform: scale(1.05);      /* מגדיל מעט */
+    /* box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); צל גדול יותר */
+}
+
+/* עיצוב הקישורים */
+#shar a {
+    text-decoration: none; /* מסיר קו תחתי */
+    color: #333;        /* צבע טקסט כהה */
+    font-size: 16px;      /* גודל טקסט */
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+/* עיצוב התמונות */
+#shar img {
+   width: 100%;       /* תמונה מתאימה את עצמה לגודל הכרטיס
+    /* height: auto; */
+    max-width: 200px;      /* גודל מרבי */
+    /* border-radius: 5px; */
+    transition: transform 0.3s; /* אנימציה חלקה */
+    object-fit:cover;
+}
+
+/* אפקט ריחוף על התמונה */
+#shar img:hover {
+    transform: scale(1.1); 
+}
+
+
+
+/* התאמה למכשירים קטנים */
+@media (max-width: 1024px) {
+    #shar {
+        flex: 0 0 calc(33.33% - 20px); /* 3 כרטיסים בשורה במסכים בינוניים */
+        max-width: calc(33.33% - 20px);
+        max-height:calc(33.33% - 20px) ;      
+    }
+}
+
+@media (max-width: 768px) {
+    #shar {
+        flex: 0 0 calc(50% - 20px); /* 2 כרטיסים בשורה במסכים קטנים */
+        max-width: calc(50% - 20px);
+    }
+}
+
+@media (max-width: 320px) {
+    #shar {
+        flex: 0 0 calc(100% - 20px); /* כרטיס בודד בכל שורה */
+        max-width: calc(100% - 20px);
+    }
+}
+
+
+
+
+/**********************************************************/
+/*עיצוב לטופס*/
+/* עיצוב בסיסי לטופס */
+/* סגנון לטופס עצמו */
+.form-container {
+  background-color: #fff;     /*צבע רקע*/
+  border: 0.5vh solid #e8dcbf;   /*הגבול*/
+  border-radius: 1vh;    /*פינות מעוגלות*/
+  box-shadow: 0 0.8vh 1.6vh rgba(0, 0, 0, 0.1);  /*צל*/
+  /* width: 80vw;  */
+  max-width: 40vw;   
+  padding: 3vh;
+  box-sizing: border-box;   /*כולל הגבולות*/
+  text-align: center;
+  margin: auto;
+  font-family: Noto Sans hebrew;
+}
+
+
+/* שדות קלט */
+.form-container input[type="text"],
+.form-container input[type="number"],
+.form-container input[type="email"],
+.form-container textarea {
+  width: 100%;        
+  padding: 1.5vh;
+  margin: 1.5vh 0;
+  border: 0.3vh solid #e8dcbf;  /*הגבול*/
+  border-radius: 0.5vh;
+  background-color: #fdfcf9;
+  font-size: 1.8vh;
+  box-sizing: border-box;
+}
+
+.form-container textarea {
+  resize: none;   /*מונה שינוי גודל עי המשתמש*/
+  height: 12vh;
+}
+
+/* כפתור שליחה */
+.form-container button {
+  background-color: #b8860b; /* זהב */
+  color: #fff;
+  border: none;
+  border-radius: 0.5vh;
+  padding: 1.5vh 3vh;
+  cursor: pointer;
+  font-size: 1.8vh;
+  margin-top: 2vh;
+  transition: background-color 0.3s ease;  /*אפקט על הצבע*/
+}
+
+.form-container button:hover {
+  background-color: #d4a017; /* זהב בהיר יותר */
+}
+
+/* רספונסיביות מבוססת יחידות יחסיות */
+@media screen and (max-width: 768px) {
+  .form-container  {
+     max-width: 80vw;
+      padding: 2vh;
+  }
+
+  .form-container h2 {
+      font-size: 2vh;
+  }
+
+  .form-container input[type="text"],
+  .form-container input[type="number"],
+  .form-container input[type="email"],
+  .form-container textarea,
+  .form-container button {
+      font-size: 1.6vh;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .form-container  {
+     max-width: 100vw;
+      padding: 2vh;
+  }
+
+  .form-container h2 {
+      font-size: 2vh;
+  }
+
+  .form-container input[type="text"],
+  .form-container input[type="number"],
+  .form-container input[type="email"],
+  .form-container textarea,
+  .form-container button {
+      font-size: 1.6vh;
+  }
+}
+@media screen and (max-width: 480px) {
+  .form-container  {
+     max-width: 100vw;
+      padding: 2vh;
+  }
+
+  .form-container h2 {
+      font-size: 2vh;
+  }
+
+  .form-container input[type="text"],
+  .form-container input[type="number"],
+  .form-container input[type="email"],
+  .form-container textarea,
+  .form-container button {
+      font-size: 1.6vh;
+  }
+}
+
+/****************************************************/
+/*עיצוב לאודות*/
+.about-section {                /*עיצוב התגית הכללית*/
+  background-color: #F8F8F7;;
+  padding: 3vh 0;
+  text-align: center;
+}
+
+.about-section h2 {     /*עיצוב הכותרת*/
+  font-size: 1vw;
+  color: #333;
+  margin-bottom: 2vh;
+}
+
+.about-section p {     /*כל שורה באודות*/
+  font-size: 1vw;
+  color:black;
+  margin-bottom: 1vh;
+  line-height: 1.6;     /*רווח בין השורות*/
+  max-width: 40vw;    /*רוחב מקסימלי*/
+  margin-left: auto;     /*מיקום באמצע*/
+  margin-right: auto;
+}
+
+.image-container {   /*עיצוב הלוגו*/
+  margin-top: 3vh;   /*רווח מהשורוות*/
+}
+
+.image-container img {
+  max-width: 10vw;
+  height: auto;    /*משתנה ביחס לגודל המכשיר*/
+  color: #F8F8F7;
+}
+
+
+
+
+/* רספונסיביות עבור מסכים עד 1024px (טאבלטים) */
+@media (max-width: 1024px) {
+  .about-section h2 {
+    font-size: 2rem;    /* כותרת קטנה יותר בטאבלטים */
+  }
+  
+  .about-section p {
+    font-size: 1.3rem;    /* טקסט קטן יותר בטאבלטים */
+    max-width: 70vw;     /* אודות יותר רחחב*/
+  }
+
+  .image-container img {
+    max-width: 20%;      /* תמונה קטנה יותר בטאבלטים */
+  }
+}
+
+/* רספונסיביות עבור מסכים עד 768px (מוביילים) */
+@media (max-width: 768px) {
+  .about-section h2 {
+    font-size: 2rem; /* כותרת קטנה יותר במובייל */
+  }
+  
+  .about-section p {
+    font-size: 1.2rem; /* טקסט קטן יותר במובייל */
+    max-width: 90vw; /* אודות יותר רחחב*/
+  }
+
+  .image-container img {
+    max-width: 30%;      /* תמונה קטנה יותר במסכים קטנים */
+  }
+}
+
+/* רספונסיביות עבור מסכים עד 480px */
+@media (max-width: 480px) {
+  .about-section h2 {
+    font-size: 1.5rem; /* כותרת קטנה מאוד */
+  }
+  
+  .about-section p {
+    font-size: 1rem; /* טקסט קטן מאוד */
+    max-width: 90vw;
+  }
+
+  .image-container img {
+    max-width: 40%; /* תמונה הרבה יותר  */
+  }
+}
+
+
+
+
+
+
+/**************************************************************/
+/*עיצוב לדף סניפים*/
+#branches-page {      /*עיצוב הבאדי*/
+  line-height: 1.6;    /* רוח */ 
+  text-align: right;    /*ישור לימין*/
+  display: flex; 
+  justify-content: center;   /* למרכז את התוכן במרכז רוחב הדף */
+  align-items: center;       /* למרכז את התוכן במרכז גובה הדף */        
+   background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),url('../לוגו/100006-300x300.jpg');  /*רקע שיש*/
+    background-size: cover;     /* רקעה תתאים לגודל האלמנט */
+    background-position: center;    /* ממרכז את הרקע */
+    background-repeat: no-repeat;    /* לא חוזר על הרקע */
+    opacity: 0.6; /*שקיפות של 50% על הרקע */ 
+  }
+  
+
+/* עיצוב לרשימת הסניפים */
+#branches-page .branches-list {
+  list-style-type: none; /* ביטול הנקודות של הרשימה*/
+  padding: 0;            /* ללא גבול סביב הטקסט*/
+  margin: 40px auto;     /* שוליים אוטומטיים למרכז הרשימה */
+  /* width: 100%;  */
+  max-width: 1200px;    /* הגבלת רוחב מקסימלי לטקסט*/ 
+}
+
+/* עיצוב לכל פריט ברשימה */
+#branches-page .branches-list li {
+  background-color:#f6f6f6; /* צבע רקע לבן לפריטים */
+  margin-bottom: 20px; /* שוליים בין פריטים */
+  padding: 25px; /* ריפוד(גבול) פנימי נעים */
+  border-radius: 12px; /* קצוות מעוגלים */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* הצללה  לפריטים */
+}
+
+/* עיצוב לכותרת בתוך כל פריט ברשימה */
+#branches-page .branches-list h2 {
+  font-size: 24px; 
+  color:#D4AF37; 
+  margin: 0 0 15px 0; /* שוליים קלים בתחתית */
+  font-weight: 600;   /* הדגשה של כותרת */
+}
+
+
+
+
+/* עיצוב רספונסיבי - משתנה בהתאם לגודל המסך */
+@media (max-width: 1024px) {
+  /* מסכים בגודל בינוני כמו טאבלטים */
+  #branches-page header {
+    padding: 20px; /* ריפוד קטן יותר */
+  }
+
+  #branches-page .branches-list li {
+    padding: 20px;     /* ריפוד קטן יותר לפריטים */
+  }
+
+  #branches-page .branches-list h2 {
+    font-size: 22px; 
+  }
+}
+
+/* עיצוב רספונסיבי - עבור מסכים קטנים */
+@media (max-width: 768px) {
+  /* מסכים קטנים כמו טאבלטים קטנים */
+  #branches-page header h1 {
+    font-size: 28px; 
+  }
+
+  #branches-page .branches-list {
+    margin: 20px;    /* שוליים קטנים יותר */
+  }
+
+  #branches-page .branches-list li {
+    padding: 15px; /* ריפוד(גבול) קטן יותר לפריטים */
+  }
+
+  #branches-page .branches-list h2 {
+    font-size: 20px; /* גודל גופן קטן יותר לכותרת */
+  }
+
+}
+
+/* עיצוב רספונסיבי - עבור מסכים קטנים מאוד (טלפונים ניידים) */
+@media (max-width: 480px) {
+  /* עבור מסכים קטנים מאוד */
+  #branches-page header {
+    padding: 15px; 
+  }
+
+  #branches-page .branches-list li {
+    padding: 12px;
+  }
+
+  #branches-page .branches-list h2 {
+    font-size: 18px;
+  }
+}
+/*****************************************************************/
+/*שאלות נפוצות*/
+h3 {                   /*עיצוב הכותרת*/
+  text-align: center;
+  margin-top: 20px;
+  font-size: 24px;
+  color: #444;
+  font-family:Noto Sans Hebrew;
+}
+
+#title {                 /*עיצוב הדף בכללי*/
+  margin: 20px auto;
+  max-width: 800px;
+  /* font-family:Noto Sans Hebrew; */
+}
+
+/* עיצוב השאלות */
+.asks {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;    /*יוחבא חלק מיותר*/
+  background-color: #f9f9f9;
+  /* font-family:Noto Sans Hebrew; */
+}
+
+details {            /*עיצוב התגית details*/
+  border-bottom: 1px solid #ddd;
+  padding: 10px 15px;
+  position: relative;
+}
+
+/* details:last-child {
+  border-bottom: none; /* הסרת הגבול האחרון */
+/* } */ 
+
+details summary {   /*התשובות בפנים*/
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  background-color: #fafafa;
+  margin: 0;
+  padding: 15px;
+  list-style: none;     /*הסרת נקודות מרשימה*/
+  font-family:Noto Sans Hebrew;
+}
+
+details summary::after {
+  content: "+";
+  position: absolute;
+  left: 15px;       /*רווח משמאל של הסימן*/
+  font-size: 18px;
+  color: #888;
+  transition: transform 0.3s ease;    
+}
+
+details[open] summary::after {
+  content: "-"; /* משנה את הסמל לחץ פתוח */
+  transform: rotate(180deg);   /*סיבוב 180 מעלות*/
+}
+
+details p {          /*כל הפסקות*/
+  margin: 0;
+  padding: 10px 15px;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: #fff;
+}
+
+/* עיצוב האייקונים */
+/*#icon1, #icon2 {
+  margin: 20px auto;
+  max-width: 300px;
+  text-align: center;
+  background-color: #f4f4f4;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+#icon1 p, #icon2 p {
+  margin: 5px 0;
+}
+
+#bold {
+  font-weight: bold;
+}
+
+a {
+  text-decoration: none; 
+}
+
+a:hover {
+  text-decoration: underline;
+}  */
+
+
+/*******************************************************************************/
+/* עיצוב כללי לפוטר */
+footer {
+  background-color: #f7f7f7;
+  position: relative;
+  padding: 40px 20px;
+  text-align: center;
+  border-top: 3px solid #D4AF37;
+  display: flex;
+  justify-content: space-between;   /* מבטיח רווחים אחידים בין הטורים */
+  align-items: flex-start;
+  min-height: 200px;
+  flex-wrap: wrap;     /* כך שהמרכיבים יעברו לשורה חדשה אם יש צורך */
+}
+
+/* עיצוב של כל אחד מהטורים */
+#shop, #sho, #sh {
+  display: flex;
+  flex-direction: column;
+  align-items: right;
+  /* gap: 0px;  רווח */
+
+}
+
+
+/* כותרת לכל טור */
+#shop h4, #sho h4, #sh h4 {
+  margin: 1vh 0;
+  font-size: 18px;
+  color:#D4AF37 ;
+  text-align:right;
+  padding-right: 4%;
+  z-index: 10; /* לוודא שהכותרת לא מוסתרת על ידי אלמנטים אחרים */
+}
+
+/* קישורים ופסקאות */
+#shop a, #sho p, #sh p {
+  font-size: 16px;
+  /* color:#D4AF37; */
+  text-decoration: none;
+  text-align: right;
+  padding: 5px 10px;
+  border-radius: 25px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: inline-block;
+  margin: 0;
+}
+
+
+
+/* טור קניה באתר */
+#shop {
+  text-align: right;
+  margin-right: 8%;
+   /* רווח מהצד הימני */
+}
+
+/* טור ביטול עסקה */
+#sho {
+  text-align: center;
+  margin-bottom: 6vh;
+}
+
+/* טור שירות לקוחות */
+#sh {
+  text-align: left;
+  margin-left: 8%;  /* רווח מהצד השמאלי */
+  margin-bottom: 0;
+}
+
+
+
+#jew {
+  margin-top: auto; /* דוחף את האלמנט לתחתית הפוטר */
+  display: flex; /* מאפשר שימוש ב-Flexbox */
+  justify-content: center; /* ממקם את התוכן במרכז אופקית */
+  align-items: center;
+  width: 100%;
+}
+#jew p {
+  /* position: absolute; */
+  /* bottom: 10px; מבטיח שהתווית תהיה בתחתית */
+  /* left: 50%; מיקום במרכז */
+  /* transform: translateX(-50%); יישור אופקי */
+  font-size: 14px;
+  color:black; 
+  letter-spacing: 1px; /* רווח בין אותיות */
+  margin:0;
+  text-align: center;
+}
+
+#icon {
+  display: flex; /* מסדר את התמונות אחת ליד השנייה */
+  justify-content: flex-start; /* ממקם את התמונות במרכז אופקית */
+  align-items: center; /* ממקם את התמונות במרכז אנכית */
+  gap: 10px; /* רווח בין התמונות */
+  margin-top: 3vh; /* רווח מעל התמונות */
+  flex-wrap: nowrap; /* מונע מעבר לשורה חדשה */
+  width: 100%; /* מבטיח שהתמונות יתפשטו על פני כל הרוחב */
+  max-width: 300px; /* מגביל את הרוחב של ה-icon כך שלא יתפשט יותר מדי */
+  font-size: 5px;
+}
+#icon img {   /*פיסבוק וכו*/
+  width: 30px; 
+  height: 30px;
+  margin-right: 10px; 
+}
+
+@media (max-width: 1024px){
+   #title h3{
+    font-size: 1.8rem; /* גודל גופן מתאים למסכים בגודל בינוני */
+    padding: 50px 0; /* רווח פחות לכותרת */
+    z-index: 10; /* לוודא שהיא לא נעלמת */
+   
+  }
+  #icon{
+    justify-content: center;
+  }
+}
+/* רספונסיביות - התאמת הטורים למסכים קטנים */
+@media (max-width: 768px) {
+  footer {
+    flex-direction: column; /* כל האלמנטים בעמוד */
+    align-items: center; /* ממקם את התוכן במרכז */
+    padding: 20px;
+    
+  }
+  #icon{
+    justify-content: center;
+  }
+  #shop, #sho, #sh {
+
+    margin-bottom: 0px; /* ריווח בין כל טור */
+    align-items: center; /* ממקם את התוכן במרכז */
+    text-align: center; /* ממקם את הטקסט במרכז */
+  }
+  #shop h4, #sho h4, #sh h4 {
+ padding-right: 0;
+  }
+  #sh{
+    margin-left: 0;
+    
+  }
+#shop{
+  margin-right: 0;
+  
+}
+  #shop a, #sho p, #sh p {
+    font-size: 14px; /* הקטנתי את גודל הטקסט */
+  }
+}
+
+@media (max-width: 480px) {
+  #shop, #sho, #sh {
+    width: 100%; /* כל טור יתפוס 100% מהמרווח */
+    padding-right: 0;
+    margin: 10px 0; /* שמירה על ריווח שווה בין הטורים */
+  }
+  #icon{
+    justify-content: center;
+  }
+  #shop h4, #sho h4, #sh h4 {
+    padding-right: 0;
+     }
+  #shop a, #sho p, #sh p {
+    font-size: 12px; /* הקטנתי את גודל הטקסט עוד יותר */
+    
+  }
+}
+/***********************************************************************/
+/*עיצוב לדף מדריך מידות*/
+.size,#im{
+  align-items: center;      /*ממרכז את התמונה*/
+  justify-content: center;
+  display: flex;
+}
+p{
+  text-align: center;
+}
+.titl {
+  text-align: center;        /*השורה של טבעות*/
+  display: flex;
+  justify-content: center;
+}
+
+h1 {    /*כותרת מדריך מידות*/
+  text-align: center; /* למרכז את הכותרת */
+  position: relative;      /* מיקום יחסי - מאפשר להזיז את האלמנט מהמיקום המקורי שלו */
+  padding: 20px 0; /* רווח סביב הכותרת */
+}
+
+h1::before, h1::after {
+  content: "";
+  position: absolute;
+  top: 50%;  /*מיישר את הקו בשורה של הכותר-מדריך מידות*/
+  width: 40%;
+  height: 1px;
+  background-color: #ccc; /* צבע הקו */
+}
+
+h1::before {
+  left: 0;
+}
+
+h1::after {
+  right: 0;
+}
+#table{
+  align-items: center;      /*ממרכז את הטבלה*/
+  justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* רספונסיביות */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.5rem;
+    padding: 15px 0;
+  }
+
+  p {
+    font-size: 0.9rem;
+    margin: 5px 0;
+  }
+
+  .size,#im {
+    flex-direction: column; /* מסדר אנכית במסכים קטנים */
+  }
+
+  .titl {
+    flex-direction: column; /* מסדר אנכית במסכים קטנים */
+  }
+
+  #table {
+    flex-direction: column;
+    gap: 10px;
+  }
+  h1::before, h1::after {
+    width: 30vw; /* רוחב גדול יותר למסכים קטנים */
+  }
+}
+
+
+
+/* רספונסיביות למסכים קטנים מאוד */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem; /* גודל גופן קטן */
+    padding: 10px 0;
+  }
+
+  h1::before, h1::after {
+    width: 30%; /* הקו תופס 50% מרוחב המסך */
+    height: 1px; /* הקטנת העובי */
+  }
+
+  .size,#im {
+    flex-direction: column; /* סידור אנכי */
+    gap: 10px;
+  }
+  #im{
+    width:400px;
+  }
+
+  .titl {
+    flex-direction: column; /* סידור אנכי */
+    gap: 8px;
+  }
+
+  p {
+    font-size: 0.8rem;
+  }
+
+  #table {
+    margin: 5px 0;
+  }
+}
+
+ /*************************************************************************/
+  /***עמוד הבית*/
+body.homepage {        
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  height: 100%; /* דף בגובה מלא */
+  overflow-x: hidden; /* מונע גלילה אופקית */
+}
+
+/* מיכל השקופיות */
+body.homepage .slideshow {
+  position: relative;
+  width: 100%; /* רוחב המיכל 100% */
+  height: 100vh; /* גובה המיכל 100% של המסך */
+  overflow: hidden; /* מונע גלילה מחוץ למיכל */
+}
+
+/* כל שקופית */
+body.homepage .slide {
+  position: absolute; /* מיקום חופף של כל שקופית */
+  top: 0;
+  left: 0;
+  width: 100%;               /* רוחב מלא */
+  height: 100%;              /* גובה מלא */
+  background-size:cover; /* מתאם את התמונה כך שתכסה את המיכל מבלי להתעקם */
+  background-position: center; /* ממקם את התמונה במרכז */
+  background-repeat: no-repeat; /* מונע חזרת תמונה */
+  opacity: 0;                      /* התמונה לא מוצגת בהתחלה */
+  transition: opacity 2s ease-in-out; /* מעבר חלק בין השקופיות */
+}
+
+/* הגדרת אנימציה לשקופיות */
+
+body.homepage .slide:nth-child(1) { animation: fade 60s infinite ease-in-out; animation-delay: 0s; }
+body.homepage .slide:nth-child(2) { animation: fade 60s infinite ease-in-out; animation-delay: 6s; }
+body.homepage .slide:nth-child(3) { animation: fade 60s infinite ease-in-out; animation-delay: 12s; }
+body.homepage .slide:nth-child(4) { animation: fade 60s infinite ease-in-out; animation-delay: 18s; }
+body.homepage .slide:nth-child(5) { animation: fade 60s infinite ease-in-out; animation-delay: 24s; }
+body.homepage .slide:nth-child(6) { animation: fade 60s infinite ease-in-out; animation-delay: 30s; }
+body.homepage .slide:nth-child(7) { animation: fade 60s infinite ease-in-out; animation-delay: 36s; }
+body.homepage .slide:nth-child(8) { animation: fade 60s infinite ease-in-out; animation-delay: 42s; }
+body.homepage .slide:nth-child(9) { animation: fade 60s infinite ease-in-out; animation-delay: 48s; }
+body.homepage .slide:nth-child(10) { animation: fade 60s infinite ease-in-out; animation-delay: 54s; }
+
+@keyframes fade {
+  0%, 40% { opacity: 1; }    /* התמונה מוצגת לחלוטין */
+  45%, 55% { opacity: 0.8; }  /* התמונה דועכת בהדרגה */
+  60%, 75% { opacity: 0.3; }  /* יותר דהייה */
+  80%, 100% { opacity: 0; }   /* בסיום התמונה מתפוגגת לחלוטין */
+}
+
+
+
+
+/* עיצוב הפרסומת בדף בית*/
+.image-row {
+  display: flex; /* יוצר תצוגה של אלמנטים זה לצד זה */
+  width: 100%; /* תופס את כל רוחב הדף */
+  height: 74vh; /* גובה התמונות */
+  margin-top: 20vh; /* רווח מלמעלה */
+}
+
+/* עיצוב לתמונות */
+.image-row img {
+  width: 50%; /* חצי מרוחב הקונטיינר */
+  height: 100%; /* גובה מלא */
+  object-fit: cover; /* מתאים את התמונה למסגרת מבלי לחתוך */
+}
+/* רספונסיביות למכשירים קטנים יותר */
+
+
+/* עבור מסכים עד 1024px */
+@media (max-width: 1024px) {
+  body.homepage .slideshow {
+    height: calc(100vh - 15vh); /* אם גובה ה-header 15vh */
+  }
+  body.homepage .slide {
+    height: calc(100vh - 15vh); /* שמירה על ההתאמה */
+    margin-top: 7vh;
+  }
+  .image-row {
+    flex-direction: column; /* מציג את התמונות אחת על גבי השנייה */
+    height: auto; /* משנה את הגובה לפי התמונה */
+    margin-top: 15vh; /* רווח מלמעלה בינוני */
+  }
+
+  .image-row img {
+    width: 100%; /* התמונות יתפוסו את כל רוחב הקונטיינר */
+    height: auto; /* שומר על פרופורציות התמונה */
+    max-height: 100%; /* מגביל את גובה התמונה כך שהיא לא תחרוג */
+  }
+}
+
+
+/* עבור מסכים עד 768px */
+@media (max-width: 768px) {
+  body.homepage .slideshow {
+    height: calc(100vh - 15vh); /* אם גובה ה-header 15vh */
+  }
+  body.homepage .slide {
+    height: calc(100vh - 15vh); /* שמירה על ההתאמה */
+    border-top: 7vh;
+  }
+  .image-row {
+    flex-direction: column; /* התמונות יהיו אחת מתחת לשנייה */
+    height: auto; /* הגובה יתעדכן אוטומטית */
+  }
+
+  .image-row img {
+    width: 100%; /* התמונות יתפסו את כל הרוחב של הקונטיינר */
+    height: auto; /* הגובה יתעדכן אוטומטית */
+  }
+}
+
+/* עבור מסכים עד 480px */
+@media screen and (max-width: 480px) {
+  body.homepage .slideshow {
+    height: calc(100vh - 15vh); /* אם גובה ה-header 15vh */
+  }
+  body.homepage .slide {
+    height: calc(100vh - 15vh); /* שמירה על ההתאמה */
+    border-top: 7vh;
+  }
+  .image-row {
+    margin-top: 5vh; /* רווח מלמעלה מאוד קטן */
+    flex-direction: column;
+    height: auto; /* משנה את הגובה לפי התמונה */
+    width:100%;
+  }
+  .image-row img {
+    width: 100%; /* התמונות יתפוסו את כל רוחב הקונטיינר */
+    height: auto; /* שומר על פרופורציות התמונה */
+    max-height: 100%; /* מגביל את גובה התמונה */
+    width: 100%;
+    
+  }
+}
+
+
+
+/******************************************************************************/
+/*עיצוב דף תודה על קנייתך*/
+#thank-you-page {
+  display: flex; /* שימוש ב-Flexbox למרכז את התוכן */
+  justify-content: center; /* ממקם את התוכן במרכז אופקית */
+  align-items: center; /* ממקם את התוכן במרכז אנכית */
+  height: 100vh; /* גובה מלא של הדף */
+  background: linear-gradient(135deg, #b78e59, #f0e6d2); /* מעבר צבעים בגווני זהב */
+}
+
+/* התודה עצמה*/
+#thank-you-page .thank-you-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column; /* מכניס את האלמנטים בתוך עמודה */
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.9); /* רקע לבן חצי-שקוף */
+  padding: 40px 50px; /* רווח פנימי */
+  border-radius: 25px; /* פינות מעוגלות */
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1); 
+  animation:  scaleUp 0.6s ease-in-out; /* אנימציות */
+}
+
+/* כותרת הודעת תודה */
+#thank-you-page .thank-you-message h1 {
+  font-size: 2.8rem; /* גודל טקסט גדול */
+  color: #b78e59; /* צבע זהב */
+  margin-bottom: 20px; /* רווח קטן מתחת לכותרת */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* פונט מעוצב */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2); /* צל לטקסט */
+
+}
+#thank-you-page h1::before,
+#thank-you-page h1::after {
+  content: none; /* מבטל את התוכן שמתווסף לפני ואחרי */  /*להסרת הקו*/
+}
+/* טקסט המשלים את הודעת התודה */
+#thank-you-page .thank-you-message p {
+  font-size: 1.4rem; /* גודל טקסט בינוני */
+  color: #555; /* צבע אפור כהה */
+  margin-bottom: 30px; /* רווח מתחת לטקסט */
+  font-family: 'Arial', sans-serif; /* פונט רגיל */
+  line-height: 1.6; /* גובה שורה גבוה יותר */
+
+}
+
+.btn {        /*עיצוב הכפתור*/
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #b78e59; /* צבע רקע זהב */
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 16px;
+  text-align: center;
+  transition: background-color 0.3s;
+  text-decoration: none; /* מבטל את הקו שמתחת */
+}
+
+.btn:hover {
+  background-color: #a07a4b; /* גוון כהה יותר כשתעבור מעל הכפתור */
+  text-decoration: none; /* מבטל את הקו שמתחת */
+}
+
+/* אנימציות */
+
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.8); /* התחל מלהיות קטן */
+  }
+  to {
+    transform: scale(1); /* התפשט עד לגודל רגיל */
+  }
+}
+

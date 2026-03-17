@@ -1,0 +1,64 @@
+   /*עמוד הבית*/
+   body  {
+    background-repeat:no-repeat;
+    background-size: cover;
+    margin: 0;
+  }
+  
+    
+  @keyframes a{
+    0% {
+         background-image: url("../לוגו/luxurious-shiny-golden-chain-scaled.jpg");
+         background-size: 100% 100%;
+  }
+       
+    20% {
+         background-image: url("../לוגו/image1_4039_2023-02-19_14-58-03.jpg");
+         background-size: 100% 100%;
+     }
+    30% {
+        background-image: url("../לוגו/סט-תכשיטי-כסף-מיוחדים-לאישה.jpg");
+        background-size: 100% 100%;
+     }
+    40% {
+        
+         background-image: url("../לוגו/thumbnails_750_500_https_3A_2F_2Fmarket.marmelada.co.il_2Fphotos_2F570x0_2F2515567.jpg");
+         background-size: 100% 100%;
+     }
+    50% {
+         background-image: url("../לוגו/סט-טניס-חדש.jpg");
+         background-size: 100% 100%;
+     }
+    60% {
+         background-image: url("../לוגו/S14k016.jpg");
+         background-size: 100% 100%;
+     }
+    70% {
+        background-image: url("../לוגו/image1_4039_2023-02-19_14-58-03.jpg");
+        background-size: 100% 100%;
+    }
+    80% {
+       background-image: url("../לוגו/סט-עיגול-כסף-320x320.jpg");      
+       background-size: 100% 100%;
+    }
+    90% {
+       
+        background-image: url("../לוגו/JS40-4.jpg");
+        background-size: 100% 100%;
+    }
+  
+   
+    100% {
+        background-image: url("../לוגו/IMG_9147.jpg");
+        background-size: 100% 100%;
+    }
+    
+     
+  }
+         
+    #ab {
+        animation-name:a;
+        animation-duration: 30s;
+        animation-iteration-count:infinite;
+        animation-timing-function: ease-in-out;
+    }
